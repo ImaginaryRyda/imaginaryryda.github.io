@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@imaginaryRyda - Full Stack Developer</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <a href="#" class="logo">@imaginaryRyda</a>
+            <nav>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <button id="dark-mode-toggle"><i class="fas fa-moon"></i></button>
+        </div>
+    </header>
+
+    <section id="hero" class="hero">
+        <div class="container">
+            <img src="https://github.com/imaginaryRyda.png" alt="@imaginaryRyda" class="profile-img">
+            <h1>Hi, I'm Radha (@imaginaryRyda)</h1>
+            <p class="tagline">Full Stack Developer | AI Enthusiast | Open Source Contributor</p>
+            <div class="cta-buttons">
+                <a href="#contact" class="btn primary">Hire Me</a>
+                <a href="https://github.com/imaginaryRyda" target="_blank" class="btn secondary"><i class="fab fa-github"></i> GitHub</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <div class="container">
+            <h2>About Me</h2>
+            <p>I'm a passionate full-stack developer with 5+ years of experience building scalable web apps, AI tools, and open-source projects. I specialize in JavaScript ecosystems (Node.js, React, Next.js) and love turning ideas into production-ready code. Based in [Your City], always open to collaborations!</p>
+            <p><strong>Looking to hire?</strong> Let's chat about your project – <a href="mailto:your.email@example.com">your.email@example.com</a> or book a call <a href="https://calendly.com/your-calendly" target="_blank">here</a>.</p>
+        </div>
+    </section>
+
+    <section id="skills" class="section bg-light">
+        <div class="container">
+            <h2>Skills & Expertise</h2>
+            <table class="skills-table">
+                <thead>
+                    <tr>
+                        <th>Skill</th>
+                        <th>Proficiency</th>
+                        <th>Years</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>JavaScript / TypeScript</td><td><div class="bar"><div style="width:95%"></div></div></td><td>5+</td></tr>
+                    <tr><td>React / Next.js</td><td><div class="bar"><div style="width:90%"></div></div></td><td>4+</td></tr>
+                    <tr><td>Node.js / Express</td><td><div class="bar"><div style="width:85%"></div></div></td><td>4+</td></tr>
+                    <tr><td>Python / Django</td><td><div class="bar"><div style="width:80%"></div></div></td><td>3+</td></tr>
+                    <tr><td>AI/ML (TensorFlow, LangChain)</td><td><div class="bar"><div style="width:75%"></div></div></td><td>2+</td></tr>
+                    <tr><td>Docker / Kubernetes</td><td><div class="bar"><div style="width:70%"></div></div></td><td>2+</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="projects" class="section">
+        <div class="container">
+            <h2>Featured Projects</h2>
+            <div id="projects-grid" class="projects-grid">
+                <!-- Projects loaded dynamically via JS -->
+                <p>Loading projects from GitHub...</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section bg-light">
+        <div class="container">
+            <h2>Let's Collaborate!</h2>
+            <p>Available for freelance, full-time, or open-source contribs. Drop a message!</p>
+            <form action="https://formspree.io/f/xeowzdre" method="POST" class="contact-form">
+                <input type="text" name="name" placeholder="Your Name" required>
+                <input type="email" name="email" placeholder="Your Email" required>
+                <textarea name="message" placeholder="Your Message" required></textarea>
+                <button type="submit" class="btn primary">Send Message</button>
+            </form>
+            <div class="social-links">
+                <a href="https://twitter.com/rxdha1" target="_blank"><i class="fab fa-twitter"></i></a>
+                <a href="https://github.com/imaginaryRyda" target="_blank"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 @imaginaryRyda. Built with ❤️ and GitHub Pages.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Dynamic Projects from GitHub API (top 6 starred repos)
+        fetch('https://api.github.com/users/imaginaryryda/repos?sort=stars&per_page=6')
+            .then(res => res.json())
+            .then(repos => {
+                const grid = document.getElementById('projects-grid');
+                grid.innerHTML = '';
+                repos.forEach(repo => {
+                    const project = document.createElement('div');
+                    project.classList.add('project-card');
+                    project.innerHTML = `
+                        <h3>${repo.name}</h3>
+                        <p>${repo.description || 'No description'}</p>
+                        <div class="project-links">
+                            <a href="${repo.html_url}" target="_blank"><i class="fab fa-github"></i> Repo</a>
+                            ${repo.homepage ? `<a href="${repo.homepage}" target="_blank"><i class="fas fa-external-link-alt"></i> Live</a>` : ''}
+                        </div>
+                        <span class="stars"><i class="fas fa-star"></i> ${repo.stargazers_count}</span>
+                    `;
+                    grid.appendChild(project);
+                });
+            });
+
+        // Dark Mode Toggle
+        const toggle = document.getElementById('dark-mode-toggle');
+        toggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            toggle.innerHTML = document.body.classList.contains('dark-mode') ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', e => {
+                e.preventDefault();
+                document.querySelector(anchor.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
